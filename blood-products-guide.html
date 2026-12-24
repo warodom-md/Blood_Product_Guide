@@ -1250,6 +1250,18 @@ html.dark .disclaimer-section {
   .guide-table td[data-label]::before { content: attr(data-label); display: block; font-size: 10.5px; font-weight: 800; color: var(--text-muted); text-transform: none; margin-bottom: 2px; }
   .guide-table td:first-child::before { display: none; }
 }
+/* Phones: larger text and tap targets. Tablets and computers keep the sizes above. */
+@media screen and (max-width: 639px) {
+  .spec-label, .card-badge, .kku-badge, .cl-lab, .zf-all, .guide-btn, .disclaimer-link, .author-credit, .ref-count { font-size: 12px; }
+  .spec-value, .card-code, .card-effect, .card-trigger, .filter-chip, .app-proto,
+  .ref-item, .cl-date, .cl-entry ul, .card-btn, .callout, .guide-table th, .guide-table td, .flow-desc { font-size: 13px; }
+  .guide-table td[data-label]::before { font-size: 12px; }
+  :is([style*="font-size:10px"], [style*="font-size:10.5px"]):not(svg *) { font-size: 12px !important; }
+  :is([style*="font-size:11px"], [style*="font-size:11.5px"], [style*="font-size:12px"], [style*="font-size:12.5px"]):not(svg *) { font-size: 13px !important; }
+  .icon-btn, .modal-close { min-width: 36px; min-height: 36px; }
+  .card-btn, .filter-chip, .subtab-btn, .zf-all, .compare-pill-active { min-height: 36px; }
+  .search-input, .view-toggle-btn { height: 44px; }
+}
 </style>
 <style id="bedside-skin">
 /* The shared look of the MED Library apps: indigo for whatever is switched on or can be tapped. Red stays for blood and warnings. */
@@ -3841,7 +3853,8 @@ const changelogData = [
     title: 'Same look as the other MED Library apps',
     features: [
       'Selected buttons, filters and tabs are now indigo, as in the other apps; red stays for blood and warnings. Softer coloured edges.',
-      'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.'
+      'The version number is now at the bottom of the page, as on the MED Library home page. Tap it to open this update log.',
+      'Phones: larger text (12 px or more) and larger buttons. Tablets and computers are unchanged.'
     ],
     bugs: []
   },
