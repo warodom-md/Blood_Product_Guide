@@ -1182,6 +1182,24 @@ html.dark .disclaimer-section {
   .guide-table td:first-child::before { display: none; }
 }
 </style>
+<style id="bedside-skin">
+/* The shared look of the MED Library apps: indigo for whatever is switched on or can be tapped. Red stays for blood and warnings. */
+:root { --acc: #4f46e5; --acc-soft: #eef2ff; --acc-line: #c7d2fe; }
+html.dark { --acc: #a5b4fc; --acc-soft: rgba(99, 102, 241, .14); --acc-line: rgba(99, 102, 241, .4); }
+.author-credit, .ref-link, .card-btn:hover { color: var(--acc); }
+.filter-chip.active { background: #4f46e5; border-color: #4f46e5; color: #fff; }
+.guide-btn:hover { background: var(--acc-soft); border-color: var(--acc-line); color: var(--acc); }
+.search-input:focus { border-color: var(--acc); box-shadow: 0 0 0 3px var(--acc-soft); }
+.compare-pill-active, .card-btn-primary { background: #4f46e5; border-color: #4f46e5; }
+.product-card:hover { border-color: var(--acc-line); }
+.product-card.selected-for-compare { border-color: var(--acc); box-shadow: 0 0 0 2px var(--acc); background: var(--acc-soft); }
+.subtab-btn.active { color: var(--acc); border-bottom-color: var(--acc); }
+.ver-btn { border-color: var(--border-light); background: var(--bg-surface); color: var(--text-muted); }
+.ver-btn:hover { border-color: var(--acc); }
+.zf-sec { border: 1px solid color-mix(in srgb, var(--zc) 28%, var(--border-light)); border-radius: var(--radius-md); }
+.zf-sec > .zf-hd, .zf-sec[data-zf="open"] > .zf-hd { border-radius: var(--radius-md) var(--radius-md) 0 0; }
+.zf-card { border-left: 1px solid color-mix(in srgb, var(--zc) 28%, var(--border-light)) !important; }
+</style>
 </head>
 
 <body>
@@ -3293,7 +3311,7 @@ function renderProducts() {
           <div>
             <div class="card-top">
               <span class="card-badge badge-${prod.badgeColor}">${prod.code}</span>
-              <button class="card-btn" style="${isSelected ? 'background:var(--primary); color:#fff; border-color:var(--primary);' : ''}" onclick="event.stopPropagation(); toggleCompareItem('${prod.id}');">
+              <button class="card-btn" style="${isSelected ? 'background:#4f46e5; color:#fff; border-color:#4f46e5;' : ''}" onclick="event.stopPropagation(); toggleCompareItem('${prod.id}');">
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
                 <span>${isSelected ? 'Selected' : 'Compare'}</span>
               </button>
@@ -3748,6 +3766,15 @@ document.addEventListener('DOMContentLoaded', initApp);
 <script>
 /* ---------- changelog (newest first; one entry per day; the badge reads changelogData[0]) ---------- */
 const changelogData = [
+  {
+    version: '1.1.1',
+    date: 'December 24, 2026',
+    title: 'Same look as the other MED Library apps',
+    features: [
+      'Selected buttons, filters and tabs are now indigo, as in the other apps; red stays for blood and warnings. Softer coloured edges.'
+    ],
+    bugs: []
+  },
   {
     version: '1.1.0',
     date: 'October 27, 2026',
